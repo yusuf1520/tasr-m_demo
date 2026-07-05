@@ -1,0 +1,284 @@
+/* NEXA Forge — Auth Screen */
+
+#auth-screen {
+  position: fixed; inset: 0;
+  background: #f0f4ff;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+  font-family: var(--font-body);
+}
+
+#auth-container {
+  width: 900px; height: 560px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(108,99,255,0.15), 0 4px 20px rgba(0,0,0,0.08);
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Sol panel — Takım Girişi */
+#auth-team-panel {
+  flex: 1;
+  padding: 48px 44px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: #ffffff;
+  transition: all 300ms ease;
+  position: relative;
+}
+
+/* Sağ panel — Yönetim Girişi */
+#auth-admin-panel {
+  width: 340px;
+  padding: 48px 44px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: linear-gradient(135deg, #6c63ff 0%, #5a52d5 100%);
+  transition: all 300ms ease;
+  position: relative;
+  cursor: pointer;
+}
+#auth-admin-panel.active { cursor: default; }
+
+/* Panel geçiş animasyonu */
+#auth-container.admin-mode #auth-team-panel {
+  background: linear-gradient(135deg, #6c63ff 0%, #5a52d5 100%);
+  cursor: pointer;
+}
+#auth-container.admin-mode #auth-admin-panel {
+  background: #ffffff;
+  cursor: default;
+}
+
+/* Logo */
+.auth-panel-logo {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 32px;
+}
+.auth-panel-logo .logo-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, #6c63ff, #9b59b6);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 13px; color: #fff;
+}
+.auth-panel-logo .logo-text {
+  font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #1a1a2e;
+}
+.auth-panel-logo .logo-text span { color: #6c63ff; }
+
+/* Başlık */
+.auth-panel-title {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 700;
+  color: #1a1a2e; margin-bottom: 6px;
+}
+.auth-panel-subtitle {
+  font-size: 13px; color: #718096; margin-bottom: 28px;
+}
+
+/* Input */
+.auth-field { margin-bottom: 16px; }
+.auth-label {
+  display: block; font-size: 12px; font-weight: 600;
+  color: #4a5568; margin-bottom: 6px; letter-spacing: 0.3px;
+}
+.auth-input {
+  width: 100%; padding: 11px 14px;
+  background: #f7f8fc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  font-family: var(--font-body); font-size: 14px; color: #1a1a2e;
+  outline: none; transition: border-color 200ms;
+  box-sizing: border-box;
+}
+.auth-input:focus { border-color: #6c63ff; background: #fff; box-shadow: 0 0 0 3px rgba(108,99,255,0.1); }
+.auth-input::placeholder { color: #a0aec0; }
+
+/* Buton */
+.auth-btn {
+  width: 100%; padding: 12px;
+  background: linear-gradient(135deg, #6c63ff, #5a52d5);
+  color: #fff; border: none; border-radius: 10px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  cursor: pointer; margin-top: 8px;
+  transition: all 200ms; box-shadow: 0 4px 15px rgba(108,99,255,0.3);
+}
+.auth-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(108,99,255,0.4); }
+.auth-btn:active { transform: scale(0.98); }
+.auth-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Sekmeler */
+#auth-tabs {
+  display: flex; gap: 2px;
+  background: #f0f4ff; border-radius: 10px;
+  padding: 3px; margin-bottom: 24px;
+}
+.auth-tab {
+  flex: 1; text-align: center; padding: 8px;
+  border-radius: 8px; font-size: 13px; font-weight: 500;
+  color: #718096; cursor: pointer; transition: all 200ms;
+  user-select: none;
+}
+.auth-tab.active { background: #fff; color: #6c63ff; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+
+/* Hata mesajı */
+#auth-error {
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 13px; margin-bottom: 12px; display: none;
+}
+
+/* Sağ panel (admin) — kapalı hali */
+.admin-panel-teaser {
+  text-align: center;
+}
+.admin-panel-teaser .admin-icon {
+  font-size: 40px; margin-bottom: 16px;
+}
+.admin-panel-teaser h3 {
+  font-family: var(--font-display); font-size: 18px; font-weight: 700;
+  color: #fff; margin-bottom: 8px;
+}
+.admin-panel-teaser p {
+  font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.5;
+  margin-bottom: 24px;
+}
+.admin-switch-btn {
+  padding: 10px 24px;
+  background: rgba(255,255,255,0.2);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: 10px; color: #fff;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 200ms;
+}
+.admin-switch-btn:hover { background: rgba(255,255,255,0.3); }
+
+/* Admin giriş formu */
+#admin-login-form { display: none; }
+#auth-container.admin-mode #admin-login-form { display: block; }
+#auth-container.admin-mode .admin-panel-teaser { display: none; }
+
+/* Admin panel'de logo ve başlık */
+.admin-login-logo {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
+}
+.admin-login-logo .logo-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 13px; color: #fff;
+}
+.admin-login-logo span {
+  font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #fff;
+}
+.admin-panel-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+.admin-panel-subtitle { font-size: 13px; color: #718096; margin-bottom: 28px; }
+.admin-back-btn {
+  background: none; border: none; color: rgba(255,255,255,0.7);
+  font-size: 12px; cursor: pointer; margin-top: 16px;
+  display: flex; align-items: center; gap: 4px;
+  font-family: var(--font-body);
+}
+.admin-back-btn:hover { color: #fff; }
+
+/* Admin mode'da takım paneli içeriğini gizle */
+#auth-container.admin-mode .auth-panel-title,
+#auth-container.admin-mode .auth-panel-subtitle,
+#auth-container.admin-mode #auth-tabs,
+#auth-container.admin-mode #tab-login,
+#auth-container.admin-mode #tab-register,
+#auth-container.admin-mode #auth-error,
+#auth-container.admin-mode .auth-panel-logo { display: none; }
+
+.auth-team-inactive-msg {
+  display: none; text-align: center;
+}
+#auth-container.admin-mode .auth-team-inactive-msg { display: block; }
+.auth-team-inactive-msg h3 {
+  font-family: var(--font-display); font-size: 20px; font-weight: 700;
+  color: #fff; margin-bottom: 8px;
+}
+.auth-team-inactive-msg p { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 20px; }
+.auth-team-switch-btn {
+  padding: 10px 24px; background: rgba(255,255,255,0.2);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: 10px; color: #fff;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 200ms;
+}
+.auth-team-switch-btn:hover { background: rgba(255,255,255,0.3); }
+
+/* Hata — admin */
+#admin-error {
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 13px; margin-bottom: 12px; display: none;
+  background: rgba(255,71,87,0.15); border: 1px solid rgba(255,71,87,0.3); color: #ff4757;
+}
+
+/* ─── Team Setup Screen ─── */
+
+#team-setup-screen {
+  position: fixed; inset: 0;
+  background: #f0f4ff;
+  display: none; align-items: center; justify-content: center;
+  z-index: 9999;
+}
+#team-setup-box {
+  width: 100%; max-width: 460px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 44px 40px;
+  box-shadow: 0 20px 60px rgba(108,99,255,0.15);
+}
+#team-setup-logo {
+  display: flex; align-items: center; gap: 10px;
+  justify-content: center; margin-bottom: 28px;
+}
+#team-setup-logo .logo-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, #6c63ff, #9b59b6);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 13px; color: #fff;
+}
+#team-setup-logo .logo-text {
+  font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #1a1a2e;
+}
+#team-setup-logo .logo-text span { color: #6c63ff; }
+.setup-headline { text-align: center; margin-bottom: 28px; }
+.setup-headline h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+.setup-headline p { font-size: 13px; color: #718096; }
+#team-setup-error {
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 13px; margin-bottom: 16px; display: none;
+}
+.setup-section-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: #a0aec0; margin-bottom: 12px;
+}
+.setup-form-block { margin-bottom: var(--space-lg); }
+.auth-divider {
+  text-align: center; color: #a0aec0; font-size: 12px;
+  margin: 20px 0; position: relative;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ''; position: absolute; top: 50%; width: 42%; height: 1px; background: #e2e8f0;
+}
+.auth-divider::before { left: 0; }
+.auth-divider::after  { right: 0; }
+.auth-btn-outline {
+  width: 100%; padding: 12px;
+  background: transparent; color: #6c63ff;
+  border: 1.5px solid #6c63ff; border-radius: 10px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  cursor: pointer; margin-top: 8px; transition: all 200ms;
+}
+.auth-btn-outline:hover { background: rgba(108,99,255,0.06); }
+.auth-btn-outline:disabled { opacity: 0.5; cursor: not-allowed; }
+.setup-logout { text-align: center; margin-top: 20px; }
+.setup-logout-btn {
+  background: none; border: none; color: #a0aec0;
+  font-size: 13px; cursor: pointer; transition: color 200ms;
+  font-family: var(--font-body);
+}
+.setup-logout-btn:hover { color: #718096; }

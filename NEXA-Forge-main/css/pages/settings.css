@@ -1,0 +1,84 @@
+/* NEXA Forge — Ayarlar */
+
+.settings-layout { display: grid; grid-template-columns: 200px 1fr; gap: var(--space-xl); align-items: start; max-width: 900px; }
+
+/* Settings nav */
+.settings-nav { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: var(--space-sm); }
+.sn-item {
+  display: flex; align-items: center; gap: var(--space-sm);
+  padding: 10px var(--space-md); border-radius: var(--radius-md);
+  font-size: 13px; font-weight: 500; color: var(--text-secondary);
+  cursor: pointer; transition: all var(--t-base);
+}
+.sn-item:hover  { background: var(--bg-tertiary); color: var(--text-primary); }
+.sn-item.active { background: rgba(108,99,255,.12); color: var(--accent-primary); }
+
+/* Settings section */
+.settings-section { display: none; }
+.settings-section.active { display: block; }
+
+.settings-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-lg);
+}
+.settings-card:last-child { margin-bottom: 0; }
+
+.sc-title    { font-size: 16px; font-weight: 700; margin-bottom: var(--space-xs); }
+.sc-subtitle { font-size: 13px; color: var(--text-secondary); margin-bottom: var(--space-lg); }
+
+/* Profile avatar editor */
+.profile-avatar-edit {
+  display: flex; align-items: center; gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+.avatar-edit-btn { display: flex; flex-direction: column; gap: var(--space-sm); }
+
+/* Toggle switch */
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-label  { font-size: 13.5px; font-weight: 500; }
+.toggle-desc   { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+.toggle {
+  position: relative; width: 42px; height: 24px; flex-shrink: 0;
+}
+.toggle input  { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute; inset: 0;
+  background: var(--bg-tertiary); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full); cursor: pointer; transition: all var(--t-base);
+}
+.toggle-slider::before {
+  content: ''; position: absolute;
+  width: 16px; height: 16px; border-radius: var(--radius-full);
+  background: var(--text-muted); left: 3px; top: 50%; transform: translateY(-50%);
+  transition: all var(--t-base);
+}
+.toggle input:checked + .toggle-slider { background: rgba(108,99,255,.2); border-color: var(--accent-primary); }
+.toggle input:checked + .toggle-slider::before { background: var(--accent-primary); left: 21px; }
+
+/* Invite code */
+.invite-code {
+  display: flex; align-items: center; gap: var(--space-sm);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md); padding: 10px var(--space-md);
+  font-family: var(--font-mono); font-size: 15px; font-weight: 500;
+  color: var(--accent-primary); letter-spacing: 2px;
+}
+.invite-code button { margin-left: auto; }
+
+/* Form row */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+
+@media (max-width: 768px) {
+  .settings-layout { grid-template-columns: 1fr; }
+  .form-row        { grid-template-columns: 1fr; }
+}

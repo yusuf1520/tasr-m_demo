@@ -1,0 +1,75 @@
+/* NEXA Forge — Kişisel Ana Menü */
+
+.myhome-root { display: flex; flex-direction: column; gap: var(--space-lg); }
+
+.myhome-welcome {
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(135deg, rgba(108,99,255,0.12), rgba(0,212,170,0.06));
+  border: 1px solid rgba(108,99,255,0.2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) var(--space-xl);
+}
+.myhome-welcome-left { display: flex; align-items: center; gap: var(--space-lg); }
+.myhome-avatar {
+  width: 56px; height: 56px; border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 20px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+}
+.myhome-greeting { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--text-primary); }
+.myhome-role { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+
+.myhome-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md);
+}
+.myhome-stat-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  transition: all var(--t-base);
+}
+.myhome-stat-card:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.myhome-stat-val { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+.myhome-stat-lbl { font-size: 12px; color: var(--text-secondary); }
+
+.myhome-grid {
+  display: grid; grid-template-columns: 1fr 360px; gap: var(--space-lg);
+  align-items: start;
+}
+
+.myhome-panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  transition: border-color var(--t-base);
+}
+.myhome-panel:hover { border-color: var(--border-strong); }
+.myhome-panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; font-weight: 600; color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.myhome-panel-head span { display: flex; align-items: center; gap: 6px; }
+
+.myhome-task-row {
+  display: flex; align-items: center; gap: var(--space-md);
+  padding: 10px var(--space-sm);
+  border-radius: var(--radius-md);
+  cursor: pointer; transition: background var(--t-base);
+  margin-bottom: 2px;
+}
+.myhome-task-row:hover { background: var(--bg-tertiary); }
+.myhome-task-priority { width: 3px; height: 36px; border-radius: var(--radius-full); flex-shrink: 0; }
+.myhome-task-info { flex: 1; min-width: 0; }
+.myhome-task-title { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.myhome-task-meta { display: flex; align-items: center; gap: var(--space-sm); }
+
+@media (max-width: 1100px) {
+  .myhome-grid { grid-template-columns: 1fr; }
+  .myhome-stats { grid-template-columns: repeat(2, 1fr); }
+}

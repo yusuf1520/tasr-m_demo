@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>NEXA Forge — Takım Yönetim Platformu</title>
+
+  <!-- Fonts -->
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/dashboard.css" />
+  <link rel="stylesheet" href="css/pages/tasks.css" />
+  <link rel="stylesheet" href="css/pages/team.css" />
+  <link rel="stylesheet" href="css/pages/calendar.css" />
+  <link rel="stylesheet" href="css/pages/documents.css" />
+  <link rel="stylesheet" href="css/pages/store.css" />
+  <link rel="stylesheet" href="css/pages/notifications.css" />
+  <link rel="stylesheet" href="css/pages/settings.css" />
+  <link rel="stylesheet" href="css/pages/command-center.css" />
+  <link rel="stylesheet" href="css/components/command-palette.css" />
+  <link rel="stylesheet" href="css/pages/knowledge.css" />
+  <link rel="stylesheet" href="css/pages/activity-log.css" />
+  <link rel="stylesheet" href="css/pages/my-home.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<div id="auth-screen" style="display:none">
+  <div id="auth-container">
+
+    <!-- SOL: Takım Girişi -->
+    <div id="auth-team-panel">
+      <div class="auth-panel-logo">
+        <div class="logo-icon">NF</div>
+        <div class="logo-text">NEXA <span>Forge</span></div>
+      </div>
+      <div class="auth-panel-title">Takımına Hoş Geldin</div>
+      <div class="auth-panel-subtitle">Hesabınla giriş yap veya yeni hesap oluştur</div>
+      <div id="auth-tabs">
+        <div class="auth-tab active" data-tab="login">Giriş Yap</div>
+        <div class="auth-tab" data-tab="register">Kayıt Ol</div>
+      </div>
+      <div id="auth-error"></div>
+      <div id="tab-login">
+        <div class="auth-field">
+          <label class="auth-label">E-posta</label>
+          <input class="auth-input" id="login-email" type="email" placeholder="takim@ornek.com" autocomplete="email" />
+        </div>
+        <div class="auth-field">
+          <label class="auth-label">Şifre</label>
+          <input class="auth-input" id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button class="auth-btn" id="login-btn">Giriş Yap</button>
+      </div>
+      <div id="tab-register" style="display:none">
+        <div class="auth-field">
+          <label class="auth-label">Ad Soyad</label>
+          <input class="auth-input" id="reg-name" type="text" placeholder="Ahmet Yılmaz" />
+        </div>
+        <div class="auth-field">
+          <label class="auth-label">E-posta</label>
+          <input class="auth-input" id="reg-email" type="email" placeholder="takim@ornek.com" />
+        </div>
+        <div class="auth-field">
+          <label class="auth-label">Şifre</label>
+          <input class="auth-input" id="reg-password" type="password" placeholder="En az 6 karakter" />
+        </div>
+        <button class="auth-btn" id="register-btn">Kayıt Ol</button>
+      </div>
+      <!-- Admin mode'da gösterilecek -->
+      <div class="auth-team-inactive-msg">
+        <h3>Takım Girişi</h3>
+        <p>Takım hesabınla giriş yapmak için geri dön</p>
+        <button class="auth-team-switch-btn" id="switch-to-team-btn">← Takım Girişine Dön</button>
+      </div>
+    </div>
+
+    <!-- SAĞ: Yönetim Girişi -->
+    <div id="auth-admin-panel">
+      <!-- Kapalı hali -->
+      <div class="admin-panel-teaser">
+        <div class="admin-icon">🛡️</div>
+        <h3>Yönetim Paneli</h3>
+        <p>GÖKTİM yöneticileri için ayrı giriş. Tüm takımları takip edin.</p>
+        <button class="admin-switch-btn" id="switch-to-admin-btn">Yönetici Girişi →</button>
+      </div>
+      <!-- Açık hali -->
+      <div id="admin-login-form">
+        <div class="admin-login-logo">
+          <div class="logo-icon">NF</div>
+          <span>Yönetim Paneli</span>
+        </div>
+        <div class="admin-panel-title">Yönetici Girişi</div>
+        <div class="admin-panel-subtitle">GÖKTİM yönetici hesabınla giriş yap</div>
+        <div id="admin-error"></div>
+        <div class="auth-field">
+          <label class="auth-label" style="color:#4a5568">E-posta</label>
+          <input class="auth-input" id="admin-email" type="email" placeholder="admin@goktim.com" />
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" style="color:#4a5568">Şifre</label>
+          <input class="auth-input" id="admin-password" type="password" placeholder="••••••••" />
+        </div>
+        <button class="auth-btn" id="admin-login-btn">Yönetici Olarak Giriş Yap</button>
+        <button class="admin-back-btn" id="switch-to-team-btn2">← Takım Girişine Dön</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Team Setup Screen (takım yoksa gösterilir) -->
+<div id="team-setup-screen" style="display:none">
+  <div id="team-setup-box">
+    <div id="team-setup-logo">
+      <div class="logo-icon">NF</div>
+      <div class="logo-text">NEXA <span>Forge</span></div>
+    </div>
+
+    <div class="setup-headline">
+      <h2>Takımına Katıl</h2>
+      <p>Yeni bir takım oluştur veya davet koduyla mevcut takıma katıl.</p>
+    </div>
+
+    <div id="team-setup-error" style="display:none"></div>
+
+    <!-- Takım Oluştur -->
+    <div class="setup-section-label">Takım Oluştur</div>
+    <div class="auth-form setup-form-block">
+      <div class="auth-field">
+        <label class="auth-label" for="team-name-input">Takım Adı</label>
+        <input class="auth-input" id="team-name-input" type="text" placeholder="Teknofest 2026 Takımı" autocomplete="off" />
+      </div>
+      <div class="auth-field">
+        <label class="auth-label" for="team-desc-input">
+          Açıklama <span style="color:var(--text-muted);text-transform:none">(isteğe bağlı)</span>
+        </label>
+        <input class="auth-input" id="team-desc-input" type="text" placeholder="Projenizi kısaca tanıtın" autocomplete="off" />
+      </div>
+      <button class="auth-btn" id="create-team-btn">Takım Oluştur</button>
+    </div>
+
+    <div class="auth-divider">veya</div>
+
+    <!-- Davet Koduyla Katıl -->
+    <div class="setup-section-label" style="margin-top:var(--space-lg)">Davet Koduyla Katıl</div>
+    <div class="auth-form">
+      <div class="auth-field">
+        <label class="auth-label" for="invite-code-input">Davet Kodu</label>
+        <input class="auth-input" id="invite-code-input" type="text" placeholder="NXF-ABCD-1234"
+               autocomplete="off" style="text-transform:uppercase;letter-spacing:1px" />
+      </div>
+      <button class="auth-btn-outline" id="join-team-btn">Takıma Katıl</button>
+    </div>
+
+    <div class="setup-logout">
+      <button class="setup-logout-btn" id="setup-logout-btn">Çıkış Yap</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-container" id="app" style="display:none">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar" role="complementary" aria-label="Navigasyon menüsü"></aside>
+
+  <!-- Main -->
+  <div class="main-wrapper">
+    <header class="header" id="header" role="banner"></header>
+
+    <main class="page-content" id="main-content" role="main">
+
+      <section class="page-section" id="page-my-home"    aria-label="Ana Menü"></section>
+      <section class="page-section" id="page-dashboard"  aria-label="Dashboard"></section>
+      <section class="page-section" id="page-tasks"       aria-label="Görev Yönetimi"></section>
+      <section class="page-section" id="page-team"        aria-label="Takım Üyeleri"></section>
+      <section class="page-section" id="page-calendar"    aria-label="Takvim"></section>
+      <section class="page-section" id="page-documents"   aria-label="Dökümanlar"></section>
+      <section class="page-section" id="page-store"       aria-label="Mağaza"></section>
+      <section class="page-section" id="page-notifications" aria-label="Bildirimler"></section>
+      <section class="page-section" id="page-settings"    aria-label="Ayarlar"></section>
+      <section class="page-section" id="page-knowledge"      aria-label="Bilgi Havuzu"></section>
+      <section class="page-section" id="page-activity-log"   aria-label="Aktivite Günlüğü"></section>
+      <section class="page-section" id="page-command-center" aria-label="Komuta Merkezi"></section>
+
+    </main>
+  </div>
+</div>
+
+<!-- JS — load order matters -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/state.js"></script>
+<script src="js/router.js"></script>
+<script src="js/components/sidebar.js"></script>
+<script src="js/components/header.js"></script>
+<script src="js/components/modal.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/tasks.js"></script>
+<script src="js/pages/team.js"></script>
+<script src="js/pages/calendar.js"></script>
+<script src="js/pages/documents.js"></script>
+<script src="js/pages/store.js"></script>
+<script src="js/pages/notifications.js"></script>
+<script src="js/pages/settings.js"></script>
+<script src="js/pages/command-center.js"></script>
+  <script src="js/pages/knowledge.js"></script>
+  <script src="js/pages/activity-log.js"></script>
+  <script src="js/components/command-palette.js"></script>
+  <script src="js/pages/my-home.js"></script>
+  <script src="js/pages/team-setup.js"></script>
+  <script src="js/pages/admin/admin-panel.js"></script>
+  <script src="js/pages/admin/admin-teams.js"></script>
+  <script src="js/pages/auth.js"></script>
+
+
+</body>
+</html>

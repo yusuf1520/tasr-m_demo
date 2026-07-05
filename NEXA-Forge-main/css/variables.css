@@ -1,0 +1,92 @@
+/* NEXA Forge — Design Tokens */
+
+body {
+  background: radial-gradient(ellipse at 20% 50%, #0d0d18 0%, #0a0a0f 60%);
+}
+
+
+:root {
+  /* Arka plan */
+  --bg-primary:   #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-tertiary:  #1a1a24;
+
+  /* Accent */
+  --accent-primary:   #6c63ff;
+  --accent-secondary: #00d4aa;
+  --accent-danger:    #ff4757;
+  --accent-warning:   #ffa502;
+
+  /* Metin */
+  --text-primary:   #f0f0f8;
+  --text-secondary: #8b8ba0;
+  --text-muted:     #4a4a60;
+
+  /* Sınır */
+  --border-subtle:  #1e1e2e;
+  --border-default: #2a2a3e;
+  --border-strong:  #3a3a55;
+
+  /* Gölge */
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md:   0 4px 20px rgba(0,0,0,0.5);
+  --shadow-lg:   0 8px 40px rgba(0,0,0,0.6);
+  --glow-accent: 0 0 20px rgba(108,99,255,0.3);
+  --card-glow:   0 0 0 1px rgba(108,99,255,0.08), 0 4px 24px rgba(0,0,0,0.4);
+
+  /* Tipografi */
+  --font-display: 'Clash Display', sans-serif;
+  --font-body:    'IBM Plex Sans', sans-serif;
+  --font-mono:    'DM Serif Display', serif;
+
+  /* Radius */
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  40px;
+  --space-2xl: 64px;
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --header-height: 64px;
+
+  /* Transitions */
+  --t-fast: 100ms ease-out;
+  --t-base: 200ms ease-out;
+  --t-page: 150ms ease-out;
+}
+
+[data-theme="light"] {
+  --bg-primary:   #f0f4ff;
+  --bg-secondary: #ffffff;
+  --bg-tertiary:  #e8edf5;
+
+  --accent-primary:   #5b54e8;
+  --accent-secondary: #00a885;
+  --accent-danger:    #e53e3e;
+  --accent-warning:   #d97706;
+
+  --text-primary:   #1a1a2e;
+  --text-secondary: #4a5568;
+  --text-muted:     #9aa5b4;
+
+  --border-subtle:  #e2e8f0;
+  --border-default: #cbd5e0;
+  --border-strong:  #a0aec0;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.16);
+  --glow-accent: 0 0 20px rgba(91,84,232,0.15);
+}
+
+[data-theme="light"] body {
+  background: var(--bg-primary);
+}

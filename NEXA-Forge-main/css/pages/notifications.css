@@ -1,0 +1,58 @@
+/* NEXA Forge — Bildirimler */
+
+.notif-layout { max-width: 720px; }
+
+.notif-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+.notif-count { font-size: 13px; color: var(--text-secondary); }
+.notif-count strong { color: var(--accent-danger); }
+
+.notif-list { display: flex; flex-direction: column; gap: 4px; }
+
+.notif-item {
+  display: flex; align-items: flex-start; gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  cursor: pointer; transition: all var(--t-base);
+  position: relative;
+}
+.notif-item:hover { background: var(--bg-tertiary); border-color: var(--border-strong); }
+.notif-item.unread { border-left: 3px solid var(--accent-primary); }
+.notif-item.unread .notif-icon-wrap { box-shadow: 0 0 12px rgba(108,99,255,.3); }
+
+.unread-dot {
+  position: absolute; top: 16px; right: 16px;
+  width: 8px; height: 8px;
+  background: var(--accent-primary);
+  border-radius: var(--radius-full);
+}
+
+.notif-icon-wrap {
+  width: 42px; height: 42px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+
+.notif-body    { flex: 1; min-width: 0; }
+.notif-title   { font-size: 13.5px; font-weight: 600; margin-bottom: 3px; }
+.notif-message { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+.notif-time    { font-size: 11px; color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+
+/* Type colors */
+.nt-task      { background: rgba(108,99,255,.15); }
+.nt-deadline  { background: rgba(255,71,87,.15); }
+.nt-team      { background: rgba(0,212,170,.15); }
+.nt-comment   { background: rgba(253,121,168,.15); }
+.nt-milestone { background: rgba(255,165,2,.15); }
+
+/* Group header */
+.notif-group-label {
+  font-size: 11px; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: var(--space-sm) 0; margin-top: var(--space-md);
+}

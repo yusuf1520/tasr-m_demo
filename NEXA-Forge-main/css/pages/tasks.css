@@ -1,0 +1,87 @@
+/* NEXA Forge — Görev Yönetimi */
+
+.tasks-toolbar {
+  display: flex; align-items: center; gap: var(--space-md);
+  margin-bottom: var(--space-xl); flex-wrap: wrap;
+}
+.tasks-toolbar .spacer { flex: 1; }
+
+/* Kanban */
+.kanban-board { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-lg); align-items: start; }
+
+.kanban-col {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  min-height: 480px;
+}
+
+.kanban-col-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px var(--space-sm); margin-bottom: var(--space-md);
+}
+.kanban-col-title {
+  display: flex; align-items: center; gap: var(--space-sm);
+  font-size: 13.5px; font-weight: 600;
+}
+.col-dot { width: 8px; height: 8px; border-radius: var(--radius-full); }
+.col-count {
+  background: var(--bg-tertiary); color: var(--text-secondary);
+  font-size: 11px; font-weight: 600; padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+
+.kanban-cards { display: flex; flex-direction: column; gap: 8px; min-height: 180px; }
+
+/* Task card */
+.task-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  cursor: pointer; transition: all var(--t-base);
+}
+.task-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+
+.tc-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); margin-bottom: 8px; }
+.tc-title  { font-size: 13px; font-weight: 500; color: var(--text-primary); line-height: 1.4; flex: 1; }
+
+.tc-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.tc-assignee { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-secondary); }
+.tc-date     { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 3px; }
+.tc-date.overdue { color: var(--accent-danger); }
+
+.tc-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+
+/* Add task button */
+.add-task-btn {
+  width: 100%; padding: var(--space-sm);
+  background: transparent;
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-muted); font-size: 12.5px;
+  cursor: pointer; transition: all var(--t-base);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: var(--space-sm);
+}
+.add-task-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 5%, transparent); }
+
+/* Filter chip */
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: var(--radius-full);
+  font-size: 12px; font-weight: 500; cursor: pointer;
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary); background: var(--bg-tertiary);
+  transition: all var(--t-base);
+}
+.filter-chip:hover,
+.filter-chip.active { border-color: var(--accent-primary); color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 10%, transparent); }
+
+@media (max-width: 960px) { .kanban-board { grid-template-columns: 1fr; } }
+
+/* ── Drag & Drop ─────────────────────────────────────── */
+.task-card                { cursor: grab; }
+.task-card.dragging       { opacity: 0.4; transform: scale(0.98); cursor: grabbing; }
+.kanban-cards.drag-over   { border: 2px dashed var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 4%, transparent); border-radius: var(--radius-md); }
